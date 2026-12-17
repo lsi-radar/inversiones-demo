@@ -239,6 +239,16 @@ footer{padding-top:44px;padding-bottom:52px;}
 .foot small{display:block;color:var(--muted-2);font-size:12.5px;line-height:1.7;}
 
 /* ── Ficha de empresa ────────────────────────────────────────────────── */
+.dm-chat,.dm-ver{display:none;}
+@media(max-width:700px){
+  html.ficha-marcela #dm{z-index:950;}
+  html.ficha-marcela .dm-chat{display:inline-flex;margin:0 0 10px;font:inherit;font-size:13px;font-weight:600;color:#14212C;background:#F0E3C2;border:1px solid #D8AD52;border-radius:999px;padding:7px 12px;cursor:pointer;}
+  html.ficha-oculta #dm{display:none !important;}
+  html.ficha-oculta .dm-ver{display:block;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:960;font:inherit;font-size:13px;font-weight:600;color:#14212C;background:#D8AD52;border:0;border-radius:999px;padding:9px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;}
+}
+@media(min-width:1000px){.ov.ov-der{justify-content:flex-end;padding-right:5vw;}}
+@keyframes mcFill{0%{box-shadow:0 0 0 3px rgba(216,173,82,.85);background-color:#FFF6DF;}100%{box-shadow:0 0 0 0 rgba(216,173,82,0);}}
+.df .mc-fill{animation:mcFill 2.2s ease-out 1;}
 .ov{position:fixed;inset:0;background:rgba(5,10,16,0.74);backdrop-filter:blur(4px);display:none;justify-content:center;align-items:flex-start;z-index:500;padding:4vh 16px;overflow-y:auto;}
 .ov.open{display:flex;}
 .fx{background:var(--paper);color:var(--ink);border-radius:18px;width:100%;max-width:860px;box-shadow:0 30px 90px rgba(0,0,0,0.55);overflow:hidden;}
@@ -485,6 +495,8 @@ html:not(.locked) #acceso,html:not(.locked) .tb-tag{display:none !important;}
 @keyframes spin{to{transform:rotate(360deg);}}
 elevenlabs-convai:not(.mc-show){visibility:hidden !important;opacity:0 !important;pointer-events:none !important;}
 elevenlabs-convai.mc-show{animation:heroIn .35s ease both;}
+/* El chat queda por encima de las fichas y formularios (z 500) para conversar mientras se ven */
+elevenlabs-convai{position:relative;z-index:900;}
 .acc-bar{padding:10px 6vw;background:linear-gradient(90deg,rgba(216,173,82,0.18),rgba(73,174,155,0.12));border-bottom:1px solid rgba(216,173,82,0.35);font-size:13.5px;color:var(--off);line-height:1.5;}
 .acc-bar b{color:var(--gold);}
 .acc-bar a{color:var(--gold);font-weight:600;}
@@ -584,8 +596,8 @@ html:not(.locked) .mc-cta,.mc-off .mc-cta{display:none !important;}
       <div class="gate-kpis" id="gateKpis"></div>
       <div class="mc-cta" id="mcCta">
         <div class="mc-av"><img src="marca/marcela-256.jpg" alt="Marcela, asesora virtual de LSI" width="76" height="76" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="mc-ini" aria-hidden="true">M</span><i class="mc-on" title="En línea"></i></div>
-        <div class="mc-t"><b>¿Primera vez en el Radar? Conversa con Marcela</b><span>Nuestra asesora virtual te explica el Radar en minutos y te deja listo un acceso de demostración.</span></div>
-        <div class="mc-b"><button type="button" class="mc-voice" data-marcela="voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Hablar con Marcela</button><button type="button" class="mc-text" data-marcela="texto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>o escríbele</button></div>
+        <div class="mc-t"><b>¿Primera vez en el Radar? Escríbele a Marcela</b><span>Nuestra asesora virtual te explica el Radar en minutos, registra tu solicitud de usuario personal y te deja listo un acceso de demostración.</span></div>
+        <div class="mc-b"><button type="button" class="mc-voice" data-marcela="texto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>Escribir a Marcela</button></div>
       </div>
       <div class="gate-flags"><span><i class="flag"><svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#fff"/><rect width="1" height="2" fill="#D91023"/><rect x="2" width="1" height="2" fill="#D91023"/></svg></i>Perú</span><span><i class="flag"><svg viewBox="0 0 3 2"><rect width="3" height="1" fill="#FCD116"/><rect y="1" width="3" height=".5" fill="#003893"/><rect y="1.5" width="3" height=".5" fill="#CE1126"/></svg></i>Colombia</span><span><i class="flag"><svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#D52B1E"/><rect width="3" height="1" fill="#fff"/><rect width="1" height="1" fill="#0039A6"/><polygon fill="#fff" points="0.500,0.230 0.565,0.411 0.757,0.417 0.605,0.534 0.659,0.718 0.500,0.610 0.341,0.718 0.395,0.534 0.243,0.417 0.435,0.411"/></svg></i>Chile</span><span><i class="flag"><svg viewBox="0 0 3 2"><rect width="3" height="1" fill="#FFD100"/><rect y="1" width="3" height=".5" fill="#034EA2"/><rect y="1.5" width="3" height=".5" fill="#ED1C24"/><circle cx="1.5" cy="1" r=".26" fill="#A47A3D" stroke="#FFD100" stroke-width=".05"/></svg></i>Ecuador</span></div>
     </div>
@@ -630,8 +642,8 @@ html:not(.locked) .mc-cta,.mc-off .mc-cta{display:none !important;}
       </div>
       <div class="mc-cta sb-cta" id="sbCta">
         <div class="mc-av"><img src="marca/sebastian-256.jpg" alt="Sebastián, analista virtual de LSI" width="76" height="76" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="mc-ini" aria-hidden="true">S</span><i class="mc-on" title="En línea"></i></div>
-        <div class="mc-t"><b>Pregúntale a Sebastián, tu analista del Radar</b><span>Dile qué buscas —un sector, un país, una empresa— y te muestra lo que registra el Radar, con montos y fuentes.</span></div>
-        <div class="mc-b"><button type="button" class="mc-voice" data-sebastian="voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Hablar con Sebastián</button><button type="button" class="mc-text" data-sebastian="texto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>o escríbele</button></div>
+        <div class="mc-t"><b>Pregúntale a Sebastián, tu analista del Radar</b><span>Escríbele qué buscas —un sector, un país, una empresa— y te muestra en pantalla lo que registra el Radar, con montos y fuentes.</span></div>
+        <div class="mc-b"><button type="button" class="mc-voice" data-sebastian="texto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>Escribir a Sebastián</button></div>
       </div>
       <div class="kpis" id="kpis"></div>
     </div>
@@ -814,13 +826,15 @@ html:not(.locked) .mc-cta,.mc-off .mc-cta{display:none !important;}
   <div class="fx" id="fx" role="dialog" aria-modal="true" aria-labelledby="fxTitle"></div>
 </div>
 
+<button class="dm-ver" id="dmVer" type="button">Ver mi ficha de solicitud</button>
 <div class="ov" id="dm" aria-hidden="true">
   <div class="fx dmx" id="dmx" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
     <div class="fx-h">
       <button class="fx-x" id="dmX" type="button" aria-label="Cerrar">✕</button>
+      <button class="dm-chat" id="dmChat" type="button">← Volver al chat con Marcela</button>
       <div class="fx-meta">Latam Scope Intelligence</div>
       <h2 id="dmTitle">Solicitar una demo</h2>
-      <p>Déjanos tus datos y te escribimos para coordinar una demo del Radar de inversiones.</p>
+      <p id="dmIntro">Déjanos tus datos y te escribimos para coordinar una demo del Radar de inversiones.</p>
     </div>
     <div class="fx-b">
       <div class="dm-note" id="dmNote" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="dmNoteT"></span></div>
@@ -1345,20 +1359,26 @@ function syncTipo(){
 }
 form.querySelectorAll('input[name=tipo]').forEach(function(r){ r.addEventListener('change', syncTipo); });
 
-function open(t, org, nota){
+var TXT0 = {t: $('dmTitle').textContent, i: $('dmIntro').textContent, b: $('dmClose2').textContent};
+function open(t, org, nota, op){
   if(ov.classList.contains('open')) return;
+  op = op || {};
   back = document.activeElement; origen = org || origen;
   box.classList.remove('sent'); msg('');
+  $('dmTitle').textContent = op.titulo || TXT0.t; $('dmIntro').textContent = op.intro || TXT0.i; $('dmClose2').textContent = TXT0.b;
+  ov.classList.toggle('ov-der', !!op.derecha);
+  document.documentElement.classList.toggle('ficha-marcela', !!op.derecha); document.documentElement.classList.remove('ficha-oculta');
   $('dmNoteT').innerHTML = nota || ''; $('dmNote').classList.toggle('show', !!nota);
   if(t){ var map = {empresa:'Empresa', universidad:'Universidad', otra:'Otra'}; var r = form.querySelector('input[name=tipo][value="'+(map[t]||'Empresa')+'"]'); if(r) r.checked = true; }
   syncTipo();
   ov.classList.add('open'); ov.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; document.documentElement.classList.add('modal-open');
   try{ if(location.hash !== '#demo') history.replaceState(null, '', '#demo'); }catch(e){}
+  if(op.sinFoco) return;                 // Marcela: el cursor se queda en el chat
   var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
   requestAnimationFrame(function(){ setTimeout(function(){ (touch ? box : $('dmNombre')).focus({preventScroll:true}); }, 0); });
 }
 function close(){
-  ov.classList.remove('open'); ov.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; document.documentElement.classList.remove('modal-open');
+  ov.classList.remove('open', 'ov-der'); document.documentElement.classList.remove('ficha-marcela', 'ficha-oculta'); ov.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; document.documentElement.classList.remove('modal-open');
   try{ if(location.hash === '#demo') history.replaceState(null, '', location.pathname + location.search); }catch(e){}
   if(back && back.focus) back.focus({preventScroll:true});
 }
@@ -1366,12 +1386,16 @@ document.addEventListener('click', function(e){
   var a = e.target.closest('[data-demo]'); if(!a) return;
   e.preventDefault(); origen = a.dataset.origen || 'botón'; open(a.dataset.demo, origen);
 });
-$('dmX').addEventListener('click', close); $('dmClose2').addEventListener('click', close);
+$('dmX').addEventListener('click', close);
+$('dmClose2').addEventListener('click', function(){ close(); if(/Ir a ingresar/.test(this.textContent) && document.documentElement.classList.contains('locked')){ var u = $('lgUser'); if(u && !u.value) u.value = 'Demo'; var pw = $('lgPass'); pw && pw.focus({preventScroll:true}); } });
 ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && ov.classList.contains('open')) close(); });
 function route(){ if(location.hash === '#demo') open(null, 'enlace directo'); }
 window.addEventListener('hashchange', route); route();
 window.openDemo = open;
+$('dmChat').addEventListener('click', function(){ document.documentElement.classList.add('ficha-oculta'); });
+$('dmVer').addEventListener('click', function(){ document.documentElement.classList.remove('ficha-oculta'); });
+window.lsiCerrarFicha = function(){ if(ov.classList.contains('open')) close(); };
 
 function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function msg(html){ var m = $('dmMsgBox'); m.innerHTML = html; m.className = 'df-msg' + (html ? ' show e' : ''); }
@@ -1405,6 +1429,13 @@ function mailto(d){
   return 'mailto:'+to+'?subject='+encodeURIComponent('Solicitud de demo LSI · '+d.organizacion)+'&body='+encodeURIComponent(body);
 }
 function done(d, porCorreo){
+  if(/Marcela/.test(d.origen) && !porCorreo){
+    $('dmDoneT').textContent = '¡Listo, ' + d.nombre.split(' ')[0] + '!';
+    $('dmDoneP').innerHTML = 'Recibimos tu solicitud de usuario personalizado. En un máximo de 24 horas te llegará a <b>' + esc(d.email) + '</b>, con 48 horas de uso libre. Mientras tanto, Marcela te da en el chat la clave para una visita de demostración de 60 minutos.';
+    $('dmClose2').textContent = 'Ir a ingresar';
+    box.classList.add('sent'); form.reset(); syncTipo();
+    return;
+  }
   $('dmDoneT').textContent = (porCorreo ? 'Ya casi, ' : '¡Gracias, ') + d.nombre.split(' ')[0] + (porCorreo ? '' : '!');
   $('dmDoneP').innerHTML = porCorreo
     ? 'Abrimos tu correo con la solicitud ya escrita. Solo presiona <b>Enviar</b>. Si no se abrió, escríbenos a <a href="mailto:'+LSI_DEMO.correoRespaldo+'">'+LSI_DEMO.correoRespaldo+'</a>.'
@@ -1415,7 +1446,7 @@ function enviar(d){
   if(!LSI_DEMO.web3formsKey) return Promise.reject(new Error('sin-clave'));
   var payload = Object.assign({
     access_key: LSI_DEMO.web3formsKey,
-    subject: 'Solicitud de demo LSI · ' + d.tipo + ' · ' + d.organizacion + (/Marcela/.test(d.origen) ? ' · vía Marcela' : ''),
+    subject: (/Marcela/.test(d.origen) ? 'Solicitud de usuario personalizado LSI · ' : 'Solicitud de demo LSI · ') + d.tipo + ' · ' + d.organizacion + (/Marcela/.test(d.origen) ? ' · vía Marcela' : ''),
     from_name: 'Radar LSI · Solicitar una demo',
     botcheck: false
   }, d);
@@ -1423,31 +1454,58 @@ function enviar(d){
     .then(function(r){ return r.json().catch(function(){ return {success:false}; }); })
     .then(function(j){ if(!(j && j.success)) throw new Error(j && j.message || 'error'); return j; });
 }
-/* Para Marcela: registrar una solicitud dictada por voz y abrir el formulario ya llenado */
-window.lsiRegistrarSolicitud = function(p){
-  p = p || {};
+/* Para Marcela (chat): mostrar la ficha con los datos que dio el visitante, corregirla y enviarla */
+var PAISES_F = ['Perú','Colombia','Chile','Ecuador'];
+function normP(v){ var k = String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); if(!k) return '';
+  for(var i=0;i<PAISES_F.length;i++){ if(PAISES_F[i].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase() === k) return PAISES_F[i]; } return 'Otro'; }
+function poner(id, v){ var el = $(id); if(v == null || String(v).trim() === '') return; el.value = String(v).trim(); mark(el, false); el.classList.remove('mc-fill'); void el.offsetWidth; el.classList.add('mc-fill'); }
+function fichaVista(){
+  var u = $('dmUsu').value;
+  return {tipo: tipo(), nombre: $('dmNombre').value.trim(), cargo: $('dmCargo').value.trim(), organizacion: $('dmOrg').value.trim(), pais: $('dmPais').value,
+    correo: $('dmCorreo').value.trim(), telefono: $('dmTel').value.trim(), usuarios: u, interes: $('dmMsg').value.trim()};
+}
+function llenar(p, soloVacios){
   var tipos = {Empresa:1, Universidad:1, Otra:1};
-  var d = {
-    tipo: tipos[p.tipo] ? p.tipo : 'Otra', nombre: String(p.nombre||'').trim(), cargo: String(p.cargo||'').trim(),
-    organizacion: String(p.organizacion||'').trim(), pais: String(p.pais||'').trim(), email: String(p.correo||'').trim().toLowerCase().replace(/\s+/g,''),
-    telefono: String(p.telefono||'').trim(), usuarios: '', mensaje: String(p.interes||'').trim(),
-    consentimiento: 'Sí, verbal con Marcela (agente de voz), ' + new Date().toLocaleString('es-PE', {timeZone:'America/Lima'}) + ' (hora de Lima)',
-    origen: 'Marcela (agente de voz)', pagina: location.href.split('#')[0]
-  };
-  if(p.consentimiento !== true && p.consentimiento !== 'true') return Promise.resolve('error: el visitante no autorizó el uso de sus datos; no se registró nada.');
-  var falta = [['nombre', d.nombre], ['organización', d.organizacion], ['país', d.pais], ['correo', d.email]].filter(function(x){ return !x[1]; }).map(function(x){ return x[0]; });
-  if(falta.length) return Promise.resolve('error: faltan datos: ' + falta.join(', ') + '.');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return Promise.resolve('error: el correo "' + d.email + '" no parece válido; confírmalo con el visitante.');
-  return enviar(d).then(function(){ return 'ok: solicitud registrada para ' + d.organizacion + '. El equipo de LSI escribirá a ' + d.email + '.'; },
-                       function(){ return 'error: no se pudo enviar por un problema de conexión. Ofrece mostrar el formulario.'; });
-};
+  if(p.tipo && tipos[p.tipo] && !soloVacios){ var r = form.querySelector('input[name=tipo][value="'+p.tipo+'"]'); if(r){ r.checked = true; syncTipo(); } }
+  var campos = [['dmNombre', p.nombre], ['dmCargo', p.cargo], ['dmOrg', p.organizacion], ['dmPais', p.pais ? normP(p.pais) : ''],
+                ['dmCorreo', p.correo ? String(p.correo).trim().toLowerCase().replace(/\s+/g,'') : ''], ['dmTel', p.telefono], ['dmMsg', p.interes]];
+  campos.forEach(function(c){ if(soloVacios && $(c[0]).value.trim()) return; poner(c[0], c[1]); });
+  if(p.usuarios){ var op = Array.prototype.filter.call($('dmUsu').options, function(o){ return o.value && o.value.toLowerCase() === String(p.usuarios).toLowerCase(); })[0]; if(op && (!soloVacios || !$('dmUsu').value)) $('dmUsu').value = op.value; }
+}
 window.lsiFormularioDemo = function(p){
   p = p || {};
   var map = {Empresa:'empresa', Universidad:'universidad', Otra:'otra'};
-  open(map[p.tipo] || null, 'Marcela (formulario)');
-  if(p.nombre) $('dmNombre').value = p.nombre;
-  if(p.organizacion) $('dmOrg').value = p.organizacion;
-  if(p.correo) $('dmCorreo').value = String(p.correo).trim().toLowerCase();
+  if(!ov.classList.contains('open') || box.classList.contains('sent')){
+    if(ov.classList.contains('open')) close();
+    open(map[p.tipo] || null, 'Marcela (chat)', '<b>Marcela</b> completó esta ficha con tus datos. Si algo no está bien, díselo en el chat o corrígelo aquí mismo.',
+      {sinFoco: true, derecha: true, titulo: 'Solicitud de usuario personalizado', intro: 'Revisa tus datos. Con esta ficha te enviaremos tu usuario personal, con 48 horas de uso libre.'});
+  }
+  document.documentElement.classList.remove('ficha-oculta');
+  llenar(p, false);
+  var v = fichaVista(), falta = [];
+  if(!v.nombre) falta.push('nombre y apellido'); if(!v.organizacion) falta.push('organización'); if(!v.pais) falta.push('país');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.correo)) falta.push(v.correo ? 'un correo válido (el actual "' + v.correo + '" no parece válido)' : 'correo');
+  return JSON.stringify({ok: true, ficha_en_pantalla: v, faltan: falta.length ? falta : 'nada; la ficha está completa'});
+};
+window.lsiRegistrarSolicitud = function(p){
+  p = p || {};
+  if(p.consentimiento !== true && p.consentimiento !== 'true') return Promise.resolve('error: el visitante no autorizó el uso de sus datos; no se registró nada.');
+  var abierta = ov.classList.contains('open') && !box.classList.contains('sent');
+  if(!abierta) window.lsiFormularioDemo(p); else llenar(p, true);   // si el visitante corrigió algo en la ficha, se respeta lo que escribió
+  var v = fichaVista();
+  var falta = [['nombre', v.nombre], ['organización', v.organizacion], ['país', v.pais], ['correo', v.correo]].filter(function(x){ return !x[1]; }).map(function(x){ return x[0]; });
+  if(falta.length) return Promise.resolve('error: faltan datos en la ficha: ' + falta.join(', ') + '.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.correo)){ mark($('dmCorreo'), true); return Promise.resolve('error: el correo "' + v.correo + '" no parece válido; confírmalo con el visitante y corrige la ficha.'); }
+  $('dmOk').checked = true; $('dmOkL').classList.remove('bad');
+  var d = {tipo: v.tipo, nombre: v.nombre, cargo: v.cargo, organizacion: v.organizacion, pais: v.pais, email: v.correo, telefono: v.telefono, usuarios: v.usuarios,
+    mensaje: v.interes, consentimiento: 'Sí, por escrito en el chat con Marcela, ' + new Date().toLocaleString('es-PE', {timeZone:'America/Lima'}) + ' (hora de Lima)',
+    origen: 'Marcela (chat)', pagina: location.href.split('#')[0]};
+  var b = $('dmSend'); b.disabled = true; b.textContent = 'Enviando…';
+  return enviar(d).then(function(){ b.disabled = false; b.textContent = 'Enviar solicitud'; document.documentElement.classList.remove('ficha-oculta'); done(d, false);
+      return 'ok: solicitud registrada para ' + d.organizacion + ' con el correo ' + d.email + '. La ficha muestra la confirmación.'; },
+    function(){ b.disabled = false; b.textContent = 'Enviar solicitud';
+      msg('No pudimos enviar la solicitud por un problema de conexión. Intenta con el botón <b>Enviar solicitud</b> o escríbenos a <a href="mailto:informes.lsi2026@gmail.com">informes.lsi2026@gmail.com</a>.');
+      return 'error: no se pudo enviar por un problema de conexión. Pide al visitante que pulse "Enviar solicitud" en la ficha.'; });
 };
 form.addEventListener('submit', function(e){
   e.preventDefault(); msg('');
@@ -1666,11 +1724,12 @@ function cargar(){
         if(!window.lsiRegistrarSolicitud) return 'error: formulario no disponible';
         return Promise.resolve(window.lsiRegistrarSolicitud(p)).then(function(r){ if(!/^error/i.test(String(r))) yaRegistro = true; return r; });
       },
-      mostrar_formulario_demo: function(p){ if(window.lsiFormularioDemo) window.lsiFormularioDemo(p); },
+      mostrar_formulario_demo: function(p){ return window.lsiFormularioDemo ? window.lsiFormularioDemo(p) : 'error: la ficha no está disponible'; },
       preparar_ingreso: function(p){
         var u = document.getElementById('lgUser'), pw = document.getElementById('lgPass');
         if(!u) return;
-        u.value = String((p && p.usuario) || 'demo');
+        if(window.lsiCerrarFicha) window.lsiCerrarFicha();
+        u.value = String((p && p.usuario) || 'Demo');
         var card = document.querySelector('.gate-card'); if(card){ card.classList.add('lg-flash'); setTimeout(function(){ card.classList.remove('lg-flash'); }, 2400); }
         var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
         if(!touch){ card && card.scrollIntoView({block:'center', behavior:'smooth'}); pw.focus({preventScroll:true}); }
@@ -1788,7 +1847,7 @@ var root = document.documentElement, el = null;
 var VOZ_MAX_SEG = 360, topeVoz = null, contextoVoz = null, aviso = null;
 // Ayudas por conversación: las herramientas usadas en una misma respuesta cuentan como una sola ayuda
 var AYUDAS_MAX = 2, ayudas = 0, ultimaHerr = 0, GAP_MS = 12000;
-var NOTA_CIERRE = 'Esta es tu segunda demostración en esta conversación. Responde sobre este resultado y, en esa misma respuesta, ofrece al usuario seguir explorando el Radar por su cuenta y recuérdale que puede llamarte o escribirte cuando lo necesite desde tu botón, abajo a la derecha. Si acepta, despídete en una oración y usa end_call; si prefiere seguir contigo, continúa con normalidad.';
+var NOTA_CIERRE = 'Esta es tu segunda demostración en esta conversación. Responde sobre este resultado y, en esa misma respuesta, ofrece al usuario seguir explorando el Radar por su cuenta y recuérdale que puede escribirte cuando lo necesite desde tu botón, abajo a la derecha. Si acepta, despídete en una oración y usa end_call; si prefiere seguir contigo, continúa con normalidad.';
 
 /* ── Utilidades ── */
 function A(){ return window.LSI_API; }
